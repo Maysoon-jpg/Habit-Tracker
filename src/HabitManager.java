@@ -1,140 +1,74 @@
-package src;
+// habit manager is responsible for managing all habits, so allows the program to add / remove habits, check whether habits already exist, record completions etc.
 
-import java.io.BufferedReader; // Reads text from a file, one line at a time
-import java.io.File; // Used to make sure the data folder exists
-import java.io.FileReader; // Opens an existing file for reading
-import java.io.FileWriter; // Creates or writes to a file
-import java.io.IOException; // Handles errors that could occur during file operations
-import java.util.ArrayList; // needed so Java knows what ArrayList is
+package src; //belongs to a package called src
+import java.util.ArrayList; //importing the ArrayList class
 
-// HabitManager is in charge of the list of habits.
-// Main asks the manager to add/remove/log habits instead of touching the files itself,
-// so all the habit data (and saving/loading it) lives in one place.
 public class HabitManager {
 
-    private static final String HABITS_FILE = "data/habits.txt";
-    private static final String COMPLETIONS_FILE = "data/completion_dates.txt";
+    private ArrayList<Habit> habits = new ArrayList<>(); //list that stores all the habits
+    private FileManager fileManager = new FileManager("data/habits.txt", "data/completion_dates.txt"); //reads and writes habits to the files
 
-    private ArrayList<Habit> habits;
+    //used composition here (habitmanager HAS a list of habits and HAS a filemanager) instead of inheritance
+    //thought about making it extend ArrayList<Habit> since its basically just a list, but then main could call things like add() or clear() straight on it and skip save(), so the file wouldnt update
+    //keeping the list private means the only way to change it is through the methods below, which all save
+    //also habitmanager isnt a filemanager, it just uses one, so extending FileManager wouldnt make sense either
 
-    public HabitManager() {
-        habits = new ArrayList<>();
-    }
-
-    // working with the list
-
+    //adds a new habit to the list and saves it
     public void addHabit(Habit habit) {
         habits.add(habit);
         save();
     }
 
-    // index is zero-based (0 = first habit)
+    //removes the habit at the given position and saves
     public void removeHabit(int index) {
         habits.remove(index);
         save();
     }
 
+    //removes every habit and saves
     public void removeAllHabits() {
         habits.clear();
         save();
     }
 
+    //returns the habit at the given position
     public Habit getHabit(int index) {
         return habits.get(index);
     }
 
+    //returns the full list of habits
     public ArrayList<Habit> getHabits() {
-        return new ArrayList<>(habits); // copy, so other classes can't change the list directly (encapsulation)
+        return habits;
     }
 
-    public int getHabitCount() {
-        return habits.size();
-    }
-
+    //returns true if there are no habits
     public boolean isEmpty() {
         return habits.isEmpty();
     }
 
-    // adds a completion date to the habit at the given index and saves it
-    public void logCompletion(int index, String date) {
-        habits.get(index).addCompletionDate(date);
+    //returns true if a habit with this name already exists (ignores upper/lower case)
+    public boolean hasHabit(String name) {
+        for (Habit habit : habits) {
+            if (habit.getName().equalsIgnoreCase(name.trim())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    //adds a completion to the habit at the given position and saves
+    public void logCompletion(int index, Completion completion) {
+        habits.get(index).addCompletion(completion);
         save();
     }
 
-    // saving and loading 
-
-    // Reads habits.txt and completion_dates.txt and rebuilds the list of Habit objects,
-    // including each habit's completion dates.
+    //loads the habits from the file
     public void load() {
-        habits.clear();
-
-        // load habits ("name - description" on each line)
-        try {
-            BufferedReader reader = new BufferedReader(new FileReader(HABITS_FILE));
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (line.trim().isEmpty()) { // skip blank lines instead of crashing on them
-                    continue;
-                }
-                String[] parts = line.split(" - ", 2);
-                // a line with no " - " has no description; parts[1] would crash with ArrayIndexOutOfBoundsException
-                String description = parts.length > 1 ? parts[1] : "";
-                habits.add(new Habit(parts[0], description));
-            }
-            reader.close();
-        } catch (IOException e) {
-            // file doesn't exist yet - start with an empty list
-        }
-
-        // load completion dates ("name: date" on each line) and attach them to the matching habit
-        try {
-            BufferedReader reader = new BufferedReader(new FileReader(COMPLETIONS_FILE));
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] parts = line.split(": ", 2);
-                if (parts.length < 2) {
-                    continue;
-                }
-                Habit habit = findHabit(parts[0]);
-                if (habit != null) {
-                    habit.addCompletionDate(parts[1].trim());
-                }
-            }
-            reader.close();
-        } catch (IOException e) {
-            // no completion dates logged yet
-        }
+        habits = fileManager.loadHabits();
     }
 
-    // Writes the whole list back to both files (overwrites them),
-    // so the files always match what is in memory.
-    public void save() {
-        new File("data").mkdirs(); // create the data folder if it doesn't exist yet
-
-        try {
-            FileWriter habitWriter = new FileWriter(HABITS_FILE, false);
-            FileWriter completionWriter = new FileWriter(COMPLETIONS_FILE, false);
-            for (Habit habit : habits) {
-                habitWriter.write(habit.getName() + " - " + habit.getDescription() + "\n");
-                for (String date : habit.getCompletionDates()) {
-                    completionWriter.write(habit.getName() + ": " + date + "\n");
-                }
-            }
-            habitWriter.close();
-            completionWriter.close();
-        } catch (IOException e) {
-            System.out.println("An error occurred while saving your habits.");
-        }
+    //saves the habits to the file
+    private void save() {
+        fileManager.saveHabits(habits);
     }
-
-    // finds a habit by its name, or returns null if there isn't one
-    private Habit findHabit(String name) {
-        for (Habit habit : habits) {
-            if (habit.getName().equals(name)) {
-                return habit;
-            }
-        }
-        return null;
-    }
-
 }
