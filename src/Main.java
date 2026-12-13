@@ -59,7 +59,7 @@ public class Main {
 
     static void displayMenu() { //method that displays the main menu and prompts the user to select an option
 
-        System.out.println("Pick an option (type the number): \n(1) Add habits \n(2) View habits \n(3) Remove a habit \n(4) Delete all habits \n(5) Log completion dates \n(6) View completion dates\n(7) View habit statistics\n(8) Exit");
+        System.out.println("Pick an option (type the number): \n(1) Add habits \n(2) View habits \n(3) Remove a habit \n(4) Delete all habits \n(5) Edit a habit \n(6) Log completion dates \n(7) View completion dates\n(8) View habit statistics\n(9) Exit");
         //prompts the user to select an option from the menu
         int option = readInt();
         //readInt() method is called to read the user's input and return it as an integer
@@ -76,15 +76,18 @@ public class Main {
             System.out.println("You selected option 4: Delete all habits");
             removeAllHabits();
         } else if (option == 5) {
-            System.out.println("You selected option 5: Log completion dates");
-            logCompletionDates();
+            System.out.println("You selected option 5: Edit a habit");
+            editHabit();
         } else if (option == 6) {
-            System.out.println("You selected option 6: View completion dates");
-            viewCompletionDates();
+            System.out.println("You selected option 6: Log completion dates");
+            logCompletionDates();
         } else if (option == 7) {
-            System.out.println("You selected option 7: View habit statistics");
-            viewHabitStatistics();
+            System.out.println("You selected option 7: View completion dates");
+            viewCompletionDates();
         } else if (option == 8) {
+            System.out.println("You selected option 8: View habit statistics");
+            viewHabitStatistics();
+        } else if (option == 9) {
             System.out.println("Exiting...");
             System.exit(0);
         } else {
@@ -259,18 +262,52 @@ public class Main {
                 System.out.println("  (none yet)"); //shows this instead of just leaving it blank if the habit hasnt been logged yet
             }
 
-       
+            ArrayList<Completion> sorted = habit.getSortedCompletions(); //getting the getsortedcompletions method from the habit class
+            for (Completion sortedCompletion : sorted) { //for each loop going through sorted array, then printing out everything in the array. This prints out the completion dates in order
+                System.out.println(" - " + sortedCompletion);
+            }
 
-           ArrayList<Completion> sorted =  habit.getSortedCompletions();
-           for (Completion sortedCompletions : sorted) {
-            System.out.println(" - " + sortedCompletions);
-           }
-
-
-       
-
-           
         }
+    }
+
+    static void editHabit() {
+
+        if (manager.isEmpty()) {
+            System.out.println("No habits added yet to edit.");
+            return;
+        }
+        ArrayList<Habit> habits = manager.getHabits();
+        System.out.println("Which habit would you like to edit?");
+        int index = chooseHabit(); //chooseHabit() shows the list of habits and returns the index of the one the user picked, or -1 if they picked an invalid number
+       
+
+        if (index == -1) {
+            return; //goes back to main menu if the choice wasnt valid
+        }
+        String description = habits.get(index).getDescription();
+        String name = habits.get(index).getName();
+        while (true) {
+            System.out.println("Would you like to edit description (1) or habit name (2) ?");
+            int option = readInt();
+
+            if (option == 1) {
+                System.out.println("What would you like the new description to be?");
+                description = scanner.nextLine();
+
+                return;
+            } else if (option == 2) {
+                System.out.println("What would you like the new habit name to be?");
+                name = scanner.nextLine();
+
+                break;
+            } else {
+                System.out.println("Invalid option, type 1 or 2");
+
+            }
+
+          
+        }
+     manager.logNewEdits(index, name, description);
     }
 
     static void viewHabitStatistics() { //method that shows the statistics for each habit

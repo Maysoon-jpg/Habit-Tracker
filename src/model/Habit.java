@@ -49,6 +49,17 @@ public class Habit { //habit class, public so other classes like main, habitmana
         return description;
     }
 
+    public void setDescription(String description) { 
+    this.description = description; 
+    }
+
+    public void setName(String name) { 
+    if (!isValidName(name)){
+        System.out.println("new name is invalid");
+    }
+    this.name = name; 
+}
+
     public ArrayList<Completion> getCompletions() { //getter for the list of completions, used by main to print the dates and by filemanager to save them
         return completions;
     }
@@ -86,7 +97,7 @@ public class Habit { //habit class, public so other classes like main, habitmana
 
     public ArrayList<Completion> getSortedCompletions() {
 
-        ArrayList<Completion> sorted = new ArrayList<>(); 
+        ArrayList<Completion> sorted = new ArrayList<>();
 
         ArrayList<LocalDate> dates = getSortedDates();
 
@@ -97,7 +108,7 @@ public class Habit { //habit class, public so other classes like main, habitmana
                 }
             }
         }
-        return sorted;
+        return sorted; //returns the array with sorted completions (including the date and completion time)
     }
 
     public int getTotalCompletions() { //returns how many times the habit has been completed
@@ -145,7 +156,7 @@ public class Habit { //habit class, public so other classes like main, habitmana
         int streak = 0;
         while (hasCompletionOn(day)) { //keeps going as long as the habit was done on that day
             streak++; //adds one to the streak
-            day = day.minusDays(1); //moves back one day and checks again
+            day = day.minusDays(1); //moves back one day and checks again https://www.w3schools.com/java/ref_date_localdate_minusdays.asp
         }
         return streak; //loop stops at the first day that was missed, so streak is the number of days in a row
     }
@@ -156,7 +167,7 @@ public class Habit { //habit class, public so other classes like main, habitmana
         int longest = 0; //the longest streak found so far
         int current = 0; //the streak currently being counted
         for (int i = 0; i < dates.size(); i++) { //normal for loop instead of for each, because i is needed to get the previous date
-            if (i > 0 && dates.get(i).equals(dates.get(i - 1).plusDays(1))) { //i > 0 because the first date has no date before it
+            if (i > 0 && dates.get(i).equals(dates.get(i - 1).plusDays(1))) { //i > 0 because the first date has no date before it https://www.w3schools.com/java/ref_date_localdate_plusdays.asp
                 current++; //this date follows straight on from the previous one
             } else {
                 current = 1; //streak is broken, start counting again
