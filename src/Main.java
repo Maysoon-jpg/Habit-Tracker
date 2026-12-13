@@ -1,19 +1,18 @@
 package src;
 //importing libraries
-import java.time.LocalDate; //represents a date without time, used to check that a completion date is a real date
-import java.time.format.DateTimeParseException; //used to catch errors when parsing a date from user input
-import java.util.ArrayList; //used to store the habits and completion dates in a list, allows for dynamic resizing and easier to add and remove items from the list
-import java.util.Scanner; //recieves user input from the console, used to read user input for adding habits, logging completion dates, and selecting options from the menu
-import src.model.Completion; //imports habit and completion from the model package
-import src.model.Habit;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException; //represents a date without time, used to check that a completion date is a real date
+import java.util.ArrayList; //used to catch errors when parsing a date from user input
+import java.util.Scanner; //used to store the habits and completion dates in a list, allows for dynamic resizing and easier to add and remove items from the list
+import src.model.Completion;
+import src.model.Habit; //recieves user input from the console, used to read user input for adding habits, logging completion dates, and selecting options from the menu
 
 //package structure:
 //src - main, habitmanager and the tests (the main program)
 //src.model - habit, completion and invalidhabitnameexception (the data)
 //src.storage - filemanager (saving and loading the files)
 //split up like this so each package has its own job, and its easier to find things
-
-
 /*
 
  PLAN
@@ -25,15 +24,16 @@ import src.model.Habit;
  View completion dates
  View habit statistics
 
-*/
-
+ */
 public class Main {
+
     //One shared scanner for the whole program. Creating a new Scanner(System.in) in every method
     //'private' so no other class can use or replace Main's scanner/manager (encapsulation),
     //and final so they can't accidentally be swapped for a new object while the program runs.
     private static final Scanner scanner = new Scanner(System.in);
 
     private static final HabitManager manager = new HabitManager();
+
     //main just holds a habitmanager and asks it to do things, main only deals with the menu and user input, and leaves the storing/saving to habitmanager so each class sticks to its own job
     //method to read an integer from the user input, with error handling for invalid input
     //This will run whenever the user is prompted to enter a number, such as when selecting an option from the menu or entering the number of habits to add
@@ -44,7 +44,7 @@ public class Main {
                 return Integer.parseInt(input);  //turns the input string into an integer, if the input is not a valid integer, it will throw a NumberFormatException
                 //return so that the method will return the integer value to the caller, and the program can continue executing with the valid input
             } catch (NumberFormatException e) { //catches the exception and prompts the user to enter a valid integer
-                System.out.println("Please enter a whole number:"); 
+                System.out.println("Please enter a whole number:");
             }
         }
     }
@@ -147,7 +147,7 @@ public class Main {
             return; //returns to the main menu without doing anything else, since there are no habits to view
         }
         //if there are habits
-        System.out.println("Your habits:"); 
+        System.out.println("Your habits:");
         for (Habit habit : manager.getHabits()) { //for each loop that iterates through the list of habits using the getHabits() method from the HabitManager class.
             System.out.println("- " + habit);  //prints each habit using its toString() method
         }
@@ -170,9 +170,24 @@ public class Main {
     }
 
     static void removeAllHabits() { //method that deletes every habit at once
-        manager.removeAllHabits(); //removeAllHabits() from the HabitManager class clears the whole list and saves, so the files end up empty too
-        System.out.println("All habits deleted.");
-        //doesnt need to check if the list is empty first like the other methods, since clearing an empty list just does nothing anyway
+        while (true) {
+            System.out.println("Are you sure you would like to delete all habits? Type 'Y' or 'N' ");
+            String yn = scanner.nextLine();
+            if (yn.equalsIgnoreCase("Y")) { //https://www.w3schools.com/java/ref_string_equalsignorecase.asp
+                manager.removeAllHabits(); //removeAllHabits() from the HabitManager class clears the whole list and saves, so the files end up empty too
+                System.out.println("All habits deleted.");
+                return;
+            } else if (yn.equalsIgnoreCase("N")) {
+                System.out.println("Habits not deleted.");
+                return;
+            } else {
+                System.out.println("Invalid response");
+
+            }
+
+            //doesnt need to check if the list is empty first like the other methods, since clearing an empty list just does nothing anyway 
+        }
+
     }
 
     static void logCompletionDates() { //method that lets the user record the dates they completed a habit, and how long it took
@@ -243,9 +258,18 @@ public class Main {
             if (completions.isEmpty()) {
                 System.out.println("  (none yet)"); //shows this instead of just leaving it blank if the habit hasnt been logged yet
             }
-            for (Completion completion : completions) { //a for loop inside a for loop, so for every habit it goes through all of its completions
-                System.out.println("  - " + completion); //prints each completion using its toString() method from the Completion class, e.g. "2026-12-10 (30 min)"
-            }
+
+       
+
+           ArrayList<Completion> sorted =  habit.getSortedCompletions();
+           for (Completion sortedCompletions : sorted) {
+            System.out.println(" - " + sortedCompletions);
+           }
+
+
+       
+
+           
         }
     }
 

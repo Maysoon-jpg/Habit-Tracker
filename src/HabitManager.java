@@ -2,9 +2,9 @@
 package src; //belongs to a package called src
 
 import java.util.ArrayList; //importing the ArrayList class
-import src.model.Completion; //imports from the model package, needed since these classes are in a different package now
-import src.model.Habit;
-import src.storage.FileManager; //imports filemanager from the storage package
+import src.model.Completion;
+import src.model.Habit; //imports from the model package, needed since these classes are in a different package now
+import src.storage.FileManager;
 
 public class HabitManager {
 
@@ -29,6 +29,7 @@ public class HabitManager {
 
     //removes every habit and saves
     public void removeAllHabits() {
+
         habits.clear();
         save();
     }

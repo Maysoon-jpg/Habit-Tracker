@@ -75,13 +75,29 @@ public class Habit { //habit class, public so other classes like main, habitmana
     //returns all completion dates sorted from oldest to newest
 
     private ArrayList<LocalDate> getSortedDates() {
-        //private because its only a helper for the methods in this class, other classes dont need it
+
         ArrayList<LocalDate> dates = new ArrayList<>(); //new empty list just for the dates
         for (Completion completion : completions) {
             dates.add(completion.getDate()); //takes the date out of each completion and adds it to the list
         }
-        Collections.sort(dates); //sorts the dates into order, needed because the user can log dates in any order (e.g. log last week after today)
+        Collections.sort(dates); //sorts the dates into order, needed because the user can log dates in any order (e.g. log last week after today) https://www.geeksforgeeks.org/java/collections-sort-java-examples/
         return dates;
+    }
+
+    public ArrayList<Completion> getSortedCompletions() {
+
+        ArrayList<Completion> sorted = new ArrayList<>(); 
+
+        ArrayList<LocalDate> dates = getSortedDates();
+
+        for (int i = 0; i < dates.size(); i++) {
+            for (Completion completion : completions) {
+                if (completion.getDate().equals(dates.get(i))) {
+                    sorted.add(completion);
+                }
+            }
+        }
+        return sorted;
     }
 
     public int getTotalCompletions() { //returns how many times the habit has been completed
