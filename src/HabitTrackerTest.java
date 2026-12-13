@@ -70,8 +70,14 @@ public class HabitTrackerTest { //habit tracker test class, other classes can ac
 
         check("Duplicate completion is rejected", !result); //checks if the duplicate completion was rejected by the Habit class
         check("Habit still has one completion", //checks if the habit still has exactly one completion after attempting to add the duplicate completion
-                habit.getTotalCompletions() == 1);
+                habit.getTotalCompletions() == 1); 
     }
+
+
+   static void testNameEndingInDash() {
+    System.out.println("\nTesting name ending in ' -'");
+    check("Name ending in ' -' is rejected", !Habit.isValidName("Run -")); //checking if run - is not a valid name as it shouldnt be
+  }
 
     // Runs all the tests.
     public static void main(String[] args) {
@@ -80,6 +86,7 @@ public class HabitTrackerTest { //habit tracker test class, other classes can ac
         testEmptyName();
         testAddCompletion();
         testDuplicateCompletion();
+        testNameEndingInDash();
 
         //prints the final test results, including the number of tests that passed and failed
 

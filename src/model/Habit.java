@@ -37,7 +37,7 @@ public class Habit { //habit class, public so other classes like main, habitmana
         if (name == null || name.trim().isEmpty()) {
             return false; //name is invalid if theres nothing there or its just spaces
         }
-        return !name.contains(" - ") && !name.contains(": ");
+        return !name.contains(" - ") && !name.contains(": ") && !name.endsWith(" -");
         //if the name had " - " or ": " in it, filemanager would split the line in the wrong place when loading, so those arent allowed
     }
 
