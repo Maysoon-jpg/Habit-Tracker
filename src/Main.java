@@ -4,6 +4,14 @@ import java.time.LocalDate; //represents a date without time, used to check that
 import java.time.format.DateTimeParseException; //used to catch errors when parsing a date from user input
 import java.util.ArrayList; //used to store the habits and completion dates in a list, allows for dynamic resizing and easier to add and remove items from the list
 import java.util.Scanner; //recieves user input from the console, used to read user input for adding habits, logging completion dates, and selecting options from the menu
+import src.model.Completion; //imports habit and completion from the model package
+import src.model.Habit;
+
+//package structure:
+//src - main, habitmanager and the tests (the main program)
+//src.model - habit, completion and invalidhabitnameexception (the data)
+//src.storage - filemanager (saving and loading the files)
+//split up like this so each package has its own job, and its easier to find things
 
 
 /*
@@ -49,7 +57,7 @@ public class Main {
         }
     }
 
-    static void displayMenu() { //method that displays the main menu and prompts the user to select an option, runs in a loop until the user selects the exit option
+    static void displayMenu() { //method that displays the main menu and prompts the user to select an option
 
         System.out.println("Pick an option (type the number): \n(1) Add habits \n(2) View habits \n(3) Remove a habit \n(4) Delete all habits \n(5) Log completion dates \n(6) View completion dates\n(7) View habit statistics\n(8) Exit");
         //prompts the user to select an option from the menu

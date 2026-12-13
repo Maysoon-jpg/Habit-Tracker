@@ -1,7 +1,10 @@
 // habit manager is responsible for managing all habits, so allows the program to add / remove habits, check whether habits already exist, record completions etc.
-
 package src; //belongs to a package called src
+
 import java.util.ArrayList; //importing the ArrayList class
+import src.model.Completion; //imports from the model package, needed since these classes are in a different package now
+import src.model.Habit;
+import src.storage.FileManager; //imports filemanager from the storage package
 
 public class HabitManager {
 
@@ -12,7 +15,6 @@ public class HabitManager {
     //thought about making it extend ArrayList<Habit> since its basically just a list, but then main could call things like add() or clear() straight on it and skip save(), so the file wouldnt update
     //keeping the list private means the only way to change it is through the methods below, which all save
     //also habitmanager isnt a filemanager, it just uses one, so extending FileManager wouldnt make sense either
-
     //adds a new habit to the list and saves it
     public void addHabit(Habit habit) {
         habits.add(habit);

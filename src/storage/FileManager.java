@@ -1,4 +1,7 @@
-package src; //belongs to a package called src
+package src.storage; //belongs to the storage package inside src, which holds the code for saving and loading to files, keeps the file handling separate from the rest of the program
+
+import src.model.Completion; //needs to import completion and habit now since they are in a different package (model)
+import src.model.Habit;
 
 import java.io.BufferedReader; //imports BufferedReader class for reading text from a character-input stream, allows program to read text from a file efficiently, one line at a time
 import java.io.File; //Imports file class , used to represent files and directories, it is used to create directories if they don't exist when saving habits and completions
@@ -40,9 +43,10 @@ public class FileManager { //creating Filemanager class, which can be accessed f
                     continue;
                     //this checks if the line is empty or only contains whitespace, if so it skips to the next iteration of the loop and moves to the next line.
                 }
-                String[] parts = line.split(" - ", 2);
+                String[] parts = line.split(" - ", 2); //https://www.w3schools.com/java/ref_string_split.asp
                 //split() divides a String into separate pieces, it will split it into a maximum of two parts and - tells them where to split the text, the first part will be the habit name and the second part will be the habit description
                 //results are stored in a String array called parts, where parts[0] will contain the habit name and parts[1] will contain the habit description
+                //when the program starts again, it reads the line back as one string e.g. reading - read every day, but habit constructor needs the name and desc as 2 values (new Habit(name, description))
                 String description = ""; //description starts off empty
                 if (parts.length > 1) {
                     description = parts[1]; //only uses parts[1] if the line actually had a description after the " - ", otherwise it stays empty
@@ -51,6 +55,7 @@ public class FileManager { //creating Filemanager class, which can be accessed f
                 try {
                     habits.add(new Habit(parts[0], description)); //creates a new Habit object using the name and description extracted from the line, and passes it to the Habit constructor, which is then added to the habits ArrayList
                 } catch (IllegalArgumentException e) { //if the habit name is invalid, the Habit constructor will throw an IllegalArgumentException, which is caught here and ignored, allowing the program to continue loading other habits without crashing
+                    //the constructor actually throws an InvalidHabitNameException, but since that class extends IllegalArgumentException (inheritance) it still gets caught here
                 }
             }
         } catch (IOException e) { //this exception occurs if there is an issue reading the habits file, such as the file not being found or being inaccessible
@@ -91,11 +96,11 @@ public class FileManager { //creating Filemanager class, which can be accessed f
         new File(habitsFile).getParentFile().mkdirs();
         //this makes sure the directiory containing the habits file exists.
         //getParentFile() gets the directory containing the habits file
-        //mkdirs() creates the directory and any missing parent directories
+        //mkdirs() creates the directory and any missing parent directories https://www.geeksforgeeks.org/java/file-mkdirs-method-in-java-with-examples/
 
-
+        //learned try with resources https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
         try (FileWriter habitWriter = new FileWriter(habitsFile, false); //this opens the habits file for writing using a FileWriter, which allows writing text to the file
-             FileWriter completionWriter = new FileWriter(completionsFile, false)) { //this opens the completions file for writing using a FileWriter, which allows writing text to the file
+                 FileWriter completionWriter = new FileWriter(completionsFile, false)) { //this opens the completions file for writing using a FileWriter, which allows writing text to the file
             //the second argument false means that the file will be overwritten if it already exists, rather than appending to it, ensuring that the file contains only the latest habits and completions
             for (Habit habit : habits) { //for loop which goes through each habit object in the habits arraylist. habit represents the current habit object.
                 habitWriter.write(habit.getName() + " - " + habit.getDescription() + "\n"); //writes the habit as one line in the format "name - description", \n moves onto a new line so each habit is on its own line

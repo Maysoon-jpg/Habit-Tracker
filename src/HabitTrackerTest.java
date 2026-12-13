@@ -3,6 +3,8 @@
 package src; //belongs to a package called src
 
 import java.time.LocalDate; //built in java package that allows to work with dates
+import src.model.Completion; //imports the classes being tested from the model package
+import src.model.Habit;
 
 public class HabitTrackerTest { //habit tracker test class, other classes can access this class because it is public
 

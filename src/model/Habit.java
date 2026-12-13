@@ -1,12 +1,11 @@
 // habit class represents one habit, it stores the habits name, description and every time it was completed, and also works out all the statistics for it (streaks, completion rate etc)
-
-package src; //belongs to a package called src
+package src.model; //belongs to the model package inside src, which holds the classes that represent the data (habit, completion and the exception for bad habit names)
 
 //importing libraries
-import java.time.LocalDate; //built in java class for dates (without a time), used for the completion dates and for getting todays date
-import java.time.temporal.ChronoUnit; //used to work out how many days there are between two dates, needed for the completion rate
+import java.time.LocalDate; //built in java class for dates (without a time), used for the completion dates and for getting todays date https://www.geeksforgeeks.org/java/java-time-localdate-class-in-java/
+import java.time.temporal.ChronoUnit; //used to work out how many days there are between two dates, needed for the completion rate https://www.geeksforgeeks.org/java/chronounit-values-method-in-java-with-examples/
 import java.util.ArrayList; //resizable list, used to store the completions and the sorted dates
-import java.util.Collections; //has useful methods for lists, used here for Collections.sort() to put the dates in order
+import java.util.Collections; //has useful methods for lists, used here for Collections.sort() to put the dates in order https://www.geeksforgeeks.org/java/collections-sort-java-examples/
 
 public class Habit { //habit class, public so other classes like main, habitmanager and filemanager can use it
 
@@ -18,11 +17,11 @@ public class Habit { //habit class, public so other classes like main, habitmana
     //a habit HAS completions, it isnt a type of completion (and a completion isnt a type of habit), so no point using inheritance between them
     //if completion extended habit, every completion would end up with its own name, description, streaks etc which doesnt make sense
     //inheritance would only really be useful if i added different kinds of habits later, like a WeeklyHabit that extends Habit and counts streaks in weeks instead of days
-
     public Habit(String name, String description) { //constructor, runs whenever a new Habit object is created e.g. new Habit("Reading", "Read every day")
         if (!isValidName(name)) { //uses the isValidName() method below to check the name first
-            throw new IllegalArgumentException("Invalid habit name: " + name);
+            throw new InvalidHabitNameException(name);
             //if the name isnt valid it throws an error and the habit doesnt get made, so there can never be a habit with a bad name
+            //uses my own InvalidHabitNameException class, which extends (inherits from) IllegalArgumentException, so the error says exactly what went wrong
             //main already checks the name before getting here, but this is a backup in case a bad name comes from somewhere else (like the save file)
         }
         if (description == null) {
@@ -74,6 +73,7 @@ public class Habit { //habit class, public so other classes like main, habitmana
     }
 //habit statistics methods
     //returns all completion dates sorted from oldest to newest
+
     private ArrayList<LocalDate> getSortedDates() {
         //private because its only a helper for the methods in this class, other classes dont need it
         ArrayList<LocalDate> dates = new ArrayList<>(); //new empty list just for the dates
@@ -194,6 +194,7 @@ public class Habit { //habit class, public so other classes like main, habitmana
         }
         return (double) getTotalMinutes() / timedSessions; //(double) turns the total into a decimal first so the answer keeps its decimal places instead of being rounded down
     }
+    //https://www.geeksforgeeks.org/java/overriding-in-java/
 
     @Override //overrides the toString() method from the Object class (the superclass of every class in java), so a habit prints as something useful instead of something like "Habit@1b6d3586"
     public String toString() {

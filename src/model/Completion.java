@@ -1,4 +1,4 @@
-package src; //belongs to a package called src
+package src.model; //belongs to the model package, since a completion is part of the data along with habit
 
 //importing libraries
 import java.time.LocalDate; //build in java package that allows to work with dates
@@ -17,7 +17,7 @@ public class Completion { //completion class , other classes can acces this clas
             throw new IllegalArgumentException("Duration can't be negative.");
             //checks if the duration parameter is negative, if it is, it throws an IllegalArgumentException with a message indicating that the duration can't be negative
         }
-        //throwing errors means that if the conditions are not met, the program will stop executing and display an error message, preventing the creation of a Completion object with invalid data
+        //throwing errors means that if the conditions are not met, the program will display an error message, preventing the creation of a Completion object with invalid data
         this.date = date; //assigns the value of the date parameter to the date instance variable of the Completion object being created
         this.duration = duration; //assigns the value of the duration parameter to the duration instance variable of the Completion object being created
     }
