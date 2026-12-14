@@ -69,6 +69,9 @@ public class Habit { //habit class, public so other classes like main, habitmana
         if (hasCompletionOn(completion.getDate())) { //checks if theres already a completion on that date using hasCompletionOn() below
             return false; //doesnt add it, since the same day being counted twice would mess up the stats
         }
+        if (completion.getDate().isAfter(LocalDate.now())) { //cant complete a habit on a day that hasnt happened yet
+        return false;
+        }
         completions.add(completion); //adds the completion to the list
         return true; //returns true to show it was added successfully (this is what the tests check)
     }
@@ -228,3 +231,5 @@ public class Habit { //habit class, public so other classes like main, habitmana
         return name + " - " + description; //e.g. "Reading - Read every day", used in main when printing the habits
     }
 }
+
+

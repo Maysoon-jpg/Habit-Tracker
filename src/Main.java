@@ -294,7 +294,7 @@ public class Main {
                 System.out.println("What would you like the new description to be?");
                 description = scanner.nextLine();
 
-                return;
+                break;
             } else if (option == 2) {
                 System.out.println("What would you like the new habit name to be?");
                 name = scanner.nextLine();
