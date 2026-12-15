@@ -9,6 +9,7 @@ import src.storage.FileManager;
 public class HabitManager {
 
     private ArrayList<Habit> habits = new ArrayList<>(); //list that stores all the habits
+    //ArrayList instead of a normal array because the number of habits keeps changing as the user adds and removes them, and an array has a fixed size
     private FileManager fileManager = new FileManager("data/habits.txt", "data/completion_dates.txt"); //reads and writes habits to the files
 
     //used composition here (habitmanager HAS a list of habits and HAS a filemanager) instead of inheritance

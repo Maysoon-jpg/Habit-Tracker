@@ -1,13 +1,13 @@
 package src;
 //importing libraries
 
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException; //represents a date without time, used to check that a completion date is a real date
-import java.util.ArrayList; //used to catch errors when parsing a date from user input
-import java.util.Scanner; //used to store the habits and completion dates in a list, allows for dynamic resizing and easier to add and remove items from the list
-import src.model.Completion;
-import src.model.Habit; //recieves user input from the console, used to read user input for adding habits, logging completion dates, and selecting options from the menu
+import java.time.LocalDate;//represents a date without time, used to check that a completion date is a real date
+import java.time.format.DateTimeParseException;  //used to catch errors when parsing a date from user input
+import java.util.ArrayList;//used to store the habits and completion dates in a list, allows for dynamic resizing and easier to add and remove items from the list
+import java.util.Scanner; //recieves user input from the console, used to read user input for adding habits, logging completion dates, and selecting options from the menu
 
+import src.model.Completion;
+import src.model.Habit; 
 //package structure:
 //src - main, habitmanager and the tests (the main program)
 //src.model - habit, completion and invalidhabitnameexception (the data)
@@ -38,7 +38,7 @@ public class Main {
     //method to read an integer from the user input, with error handling for invalid input
     //This will run whenever the user is prompted to enter a number, such as when selecting an option from the menu or entering the number of habits to add
     static int readInt() {
-        while (true) {
+        while (true) { //while(true) because theres no way of knowing how many attempts the user will need to type a proper number, it only stops once return is reached
             String input = scanner.nextLine().trim(); //cuts off any whitespace from the beginning and end of the input string, to avoid errors when parsing the input as an integer
             try {
                 return Integer.parseInt(input);  //turns the input string into an integer, if the input is not a valid integer, it will throw a NumberFormatException
@@ -52,7 +52,7 @@ public class Main {
     public static void main(String[] args) {
         manager.load(); //method from the habitmanager class that loads the habits from the file and adds them to the habits list, ensuring that the HabitManager always has the most up-to-date data
 
-        while (true) {
+        while (true) { //while(true) so the menu keeps coming back after each option, the only way out is picking exit (option 9) which calls System.exit()
             displayMenu(); //runs the displayMenu method, which displays the main menu and prompts the user to select an option
         }
     }
@@ -63,35 +63,48 @@ public class Main {
         //prompts the user to select an option from the menu
         int option = readInt();
         //readInt() method is called to read the user's input and return it as an integer
-        if (option == 1) {
-            System.out.println("You selected option 1: Add habits");
-            addHabits();
-        } else if (option == 2) {
-            System.out.println("You selected option 2: View habits");
-            viewHabits();
-        } else if (option == 3) {
-            System.out.println("You selected option 3: Remove a habit");
-            removeHabit();
-        } else if (option == 4) {
-            System.out.println("You selected option 4: Delete all habits");
-            removeAllHabits();
-        } else if (option == 5) {
-            System.out.println("You selected option 5: Edit a habit");
-            editHabit();
-        } else if (option == 6) {
-            System.out.println("You selected option 6: Log completion dates");
-            logCompletionDates();
-        } else if (option == 7) {
-            System.out.println("You selected option 7: View completion dates");
-            viewCompletionDates();
-        } else if (option == 8) {
-            System.out.println("You selected option 8: View habit statistics");
-            viewHabitStatistics();
-        } else if (option == 9) {
-            System.out.println("Exiting...");
-            System.exit(0);
-        } else {
-            System.out.println("Invalid option. Please try again.");
+        //used a switch instead of a long if/else if chain, since every option is just checking the same variable against a different number
+        //this makes it easier to read and to add new options later, as each one is just another case
+        switch (option) {
+            case 1:
+                System.out.println("You selected option 1: Add habits");
+                addHabits();
+                break; //break stops it carrying on into the next case (fall through), without it picking 1 would also run option 2 and so on
+            case 2:
+                System.out.println("You selected option 2: View habits");
+                viewHabits();
+                break;
+            case 3:
+                System.out.println("You selected option 3: Remove a habit");
+                removeHabit();
+                break;
+            case 4:
+                System.out.println("You selected option 4: Delete all habits");
+                removeAllHabits();
+                break;
+            case 5:
+                System.out.println("You selected option 5: Edit a habit");
+                editHabit();
+                break;
+            case 6:
+                System.out.println("You selected option 6: Log completion dates");
+                logCompletionDates();
+                break;
+            case 7:
+                System.out.println("You selected option 7: View completion dates");
+                viewCompletionDates();
+                break;
+            case 8:
+                System.out.println("You selected option 8: View habit statistics");
+                viewHabitStatistics();
+                break;
+            case 9:
+                System.out.println("Exiting...");
+                System.exit(0);
+                break;
+            default: //default works like the final else, it catches any number that isnt one of the options above
+                System.out.println("Invalid option. Please try again.");
+                break;
         }
         //for each number option, prints out a message in output saying they selected that option, and then calls the corresponding method to perform the action associated with that option. If the user selects an invalid option, it prints an error message and prompts them to try again.
     }
@@ -107,9 +120,25 @@ public class Main {
         int choice = readInt(); //readInt() method called again to read the user's input and return it as an integer, which is stored in a local variable called choice
         if (choice < 1 || choice > habits.size()) { //checks if the integer the user picked is less than one or bigger than the size of the habit array, as in that case the integer wouldtn be valid.
             System.out.println("Invalid habit selection.");
+            //chose to return -1 instead of throwing an exception, since picking the wrong number is a normal user mistake rather than something going wrong in the program, and -1 can never be a real index
             return -1; //returns -1 to indicate that the user selected an invalid option, this means that if the user picks an invalid option it can be handled in the calling method, such as by prompting the user to try again or returning to the main menu
         }
         return choice - 1; //returns the index of the selected habit in the habits list, which is the user's choice minus 1, since the habits are displayed starting from 1 but the array list is zero-indexed. This allows the calling method to access the selected habit using its index in the habits list.
+    }
+
+    //method that reads a habit name, trims it, and checks it is valid and not already used. Keeps asking until it gets a good name, then returns it
+    //split this into its own method instead of keeping it inside addHabits(), because editHabit() needs the exact same checks, and if the rules change they only need changing in one place
+    static String readValidName() {
+        while (true) { //while(true) for the same reason as readInt(), the user might need any number of tries before entering a valid name
+            String name = scanner.nextLine().trim(); //trims whitespace from the beginning and end of the input
+            if (!Habit.isValidName(name)) { //uses isValidName() from the Habit class to check the name is valid
+                System.out.println("Habit name can't be empty or contain \" - \" or \": \". Try again.");
+            } else if (manager.hasHabit(name)) { //uses hasHabit() from the HabitManager class to check a habit with this name doesnt already exist
+                System.out.println("You already have a habit called \"" + name + "\". Try a different name.");
+            } else {
+                return name; //name passed both checks so it gets returned
+            }
+        }
     }
 
     static void addHabits() { //method that prompts the user to add one or more habits, validates the input, and adds the habits to the HabitManager
@@ -120,19 +149,10 @@ public class Main {
             return;
         }
 
+        //for loop instead of a while loop here because the number of habits is already known (size), so it just needs to run that many times
         for (int i = 0; i < size; i++) { //loops through the number of habits the user wants to add, prompting them to enter the name and description for each habit
             System.out.print("Enter a habit:");
-            String name = scanner.nextLine().trim(); //reads the user's input for the habit name and trims any whitespace from the beginning and end of the input string, to avoid errors.
-            if (!Habit.isValidName(name)) { //uses isvalidName() method from the Habit class to check if the name is valid, if not it prints an error message and prompts the user to try again
-                System.out.println("Habit name can't be empty or contain \" - \" or \": \". Try again.");
-                i--; //decreases i by 1 so that the loop will repeat for the same habit, allowing the user to enter a valid name for the habit, instead of moving on to the next habit in the loop
-                continue; //skips the rest of the loop and goes back to the beginning of the loop to prompt the user to enter a habit name again
-            }
-            if (manager.hasHabit(name)) {  // uses hasHabit() method from the HabitManager class to check if a habit with the same name already exists, if it does it prints an error message and prompts the user to try again
-                System.out.println("You already have a habit called \"" + name + "\". Try a different name.");
-                i--;
-                continue; //decreases i by 1 to repeat for the same habit and goes back to beginning of loop, similar to before.
-            }
+            String name = readValidName(); //readValidName() keeps asking until the name is valid and not already used
             System.out.println("What is a description of your habit?");
             String description = scanner.nextLine(); //reads the user's input for the habit description, does not trim whitespace since a description can be empty or contain whitespace, and stores it in a local variable called description
 
@@ -173,7 +193,7 @@ public class Main {
     }
 
     static void removeAllHabits() { //method that deletes every habit at once
-        while (true) {
+        while (true) { //keeps asking until the user gives a proper Y or N, since deleting everything cant be undone so it shouldnt just guess what they meant
             System.out.println("Are you sure you would like to delete all habits? Type 'Y' or 'N' ");
             String yn = scanner.nextLine();
             if (yn.equalsIgnoreCase("Y")) { //https://www.w3schools.com/java/ref_string_equalsignorecase.asp
@@ -220,7 +240,7 @@ public class Main {
                 date = LocalDate.parse(input); //tries to turn the text into an actual LocalDate object, only works if its in YYYY-MM-DD format and is a real date (e.g. 2026-02-30 wouldnt work)
             } catch (DateTimeParseException e) { //if the text isnt a valid date, parse() throws this exception, so it gets caught here instead of crashing the program
                 System.out.println("That isn't a valid date in YYYY-MM-DD format. Try again.");
-                i--; //same as in addHabits(), takes 1 off i so the loop repeats for the same date
+                i--; //takes 1 off i so the loop repeats for the same date, this way an invalid date doesnt use up one of the dates the user asked to log
                 continue;
             }
             if (date.isAfter(LocalDate.now())) { //checks the date isnt in the future, since you cant have completed a habit on a day that hasnt happened yet
@@ -286,7 +306,7 @@ public class Main {
         }
         String description = habits.get(index).getDescription();
         String name = habits.get(index).getName();
-        while (true) {
+        while (true) { //loops until the user picks 1 or 2, then break leaves the loop so the edit can be saved
             System.out.println("Would you like to edit description (1) or habit name (2) ?");
             int option = readInt();
 
@@ -297,7 +317,7 @@ public class Main {
                 break;
             } else if (option == 2) {
                 System.out.println("What would you like the new habit name to be?");
-                name = scanner.nextLine();
+                name = readValidName(); //same checks as when adding a habit (trim, valid name, not a duplicate)
 
                 break;
             } else {

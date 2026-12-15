@@ -12,6 +12,7 @@ public class Habit { //habit class, public so other classes like main, habitmana
     private String name; //the name of the habit e.g. "Reading"
     private String description; //a short description of the habit e.g. "Read every day"
     private ArrayList<Completion> completions = new ArrayList<>(); //every time this habit was completed
+    //ArrayList again rather than an array, since theres no way of knowing how many times a habit will be completed
     //all three are private so other classes cant change them directly, they have to use the getters/methods below instead (encapsulation)
 
     //a habit HAS completions, it isnt a type of completion (and a completion isnt a type of habit), so no point using inheritance between them
@@ -55,7 +56,7 @@ public class Habit { //habit class, public so other classes like main, habitmana
 
     public void setName(String name) { 
     if (!isValidName(name)){
-        System.out.println("new name is invalid");
+        throw new InvalidHabitNameException(name); //same as the constructor, so a habit can never be given a bad name
     }
     this.name = name; 
 }
