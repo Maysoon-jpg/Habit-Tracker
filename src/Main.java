@@ -7,7 +7,7 @@ import java.util.ArrayList;//used to store the habits and completion dates in a 
 import java.util.Scanner; //recieves user input from the console, used to read user input for adding habits, logging completion dates, and selecting options from the menu
 
 import src.model.Completion;
-import src.model.Habit; 
+import src.model.Habit;
 //package structure:
 //src - main, habitmanager and the tests (the main program)
 //src.model - habit, completion and invalidhabitnameexception (the data)
@@ -299,7 +299,6 @@ public class Main {
         ArrayList<Habit> habits = manager.getHabits();
         System.out.println("Which habit would you like to edit?");
         int index = chooseHabit(); //chooseHabit() shows the list of habits and returns the index of the one the user picked, or -1 if they picked an invalid number
-       
 
         if (index == -1) {
             return; //goes back to main menu if the choice wasnt valid
@@ -325,9 +324,8 @@ public class Main {
 
             }
 
-          
         }
-     manager.logNewEdits(index, name, description);
+        manager.logNewEdits(index, name, description);
     }
 
     static void viewHabitStatistics() { //method that shows the statistics for each habit

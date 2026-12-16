@@ -5,6 +5,7 @@ import java.time.LocalDate; //build in java package that allows to work with dat
 
 public class Completion { //completion class , other classes can acces this class because it is public
     // every completion object has these variables, which are final, meaning they cannot be changed after they are initialized in the constructor
+
     private final LocalDate date; //represents the date when the habit was completed, using the LocalDate class from the java.time package
     private final int duration; //represents the duration of time spent on the habit, in minutes, using an integer data type
 
@@ -40,5 +41,5 @@ public class Completion { //completion class , other classes can acces this clas
             //if it is longer than 0, returns a string that combines the date and duration in a specific format, e.g. "2023-09-15 (30 min)"
         }
         return date.toString(); //this executes if the duration is 0 or less, it returns a string representation of the date only, e.g. "2023-09-15"
-    } 
+    }
 }

@@ -10,7 +10,7 @@ A Java program for tracking habits.
 - Data is saved in the data folder
 
 INSTALLATION
-- Open the project folder in VS Code, open src/Main.java and click Run
+- Open the project folder in VS Code, (requires extension pack for Java) open src/Main.java and click Run
 - To run the unit tests, open the Testing panel (flask icon) and click Run Tests
 
 USAGE

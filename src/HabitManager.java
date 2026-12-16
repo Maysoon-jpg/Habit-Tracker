@@ -66,16 +66,14 @@ public class HabitManager {
         save();
     }
 
-    public void logNewEdits(int index, String name, String description){
+    public void logNewEdits(int index, String name, String description) {
         //habits.get(index).getName();
         habits.get(index).setName(name);
         habits.get(index).setDescription(description);
         save();
 
-
     }
 
-   
     //loads the habits from the file
     public void load() {
         habits = fileManager.loadHabits();

@@ -50,16 +50,16 @@ public class Habit { //habit class, public so other classes like main, habitmana
         return description;
     }
 
-    public void setDescription(String description) { 
-    this.description = description; 
+    public void setDescription(String description) {
+        this.description = description;
     }
 
-    public void setName(String name) { 
-    if (!isValidName(name)){
-        throw new InvalidHabitNameException(name); //same as the constructor, so a habit can never be given a bad name
+    public void setName(String name) {
+        if (!isValidName(name)) {
+            throw new InvalidHabitNameException(name); //same as the constructor, so a habit can never be given a bad name
+        }
+        this.name = name;
     }
-    this.name = name; 
-}
 
     public ArrayList<Completion> getCompletions() { //getter for the list of completions, used by main to print the dates and by filemanager to save them
         return completions;
@@ -71,7 +71,7 @@ public class Habit { //habit class, public so other classes like main, habitmana
             return false; //doesnt add it, since the same day being counted twice would mess up the stats
         }
         if (completion.getDate().isAfter(LocalDate.now())) { //cant complete a habit on a day that hasnt happened yet
-        return false;
+            return false;
         }
         completions.add(completion); //adds the completion to the list
         return true; //returns true to show it was added successfully (this is what the tests check)
@@ -232,5 +232,3 @@ public class Habit { //habit class, public so other classes like main, habitmana
         return name + " - " + description; //e.g. "Reading - Read every day", used in main when printing the habits
     }
 }
-
-
